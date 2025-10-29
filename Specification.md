@@ -1,23 +1,16 @@
 # AWAS Specification
-
 ## Overview
-
 The AI-readable Web Action Standard (AWAS) is an open specification that enables AI agents and browsers to efficiently discover and interact with website functionality. AWAS provides a standardized way for websites to declare their available actions, parameters, and workflows in a machine-readable format.
-
 ## Core Concepts
-
 ### What is AWAS?
-
 AWAS is a lightweight protocol that sits alongside your existing web infrastructure. It doesn't replace your HTML, APIs, or user interfaces—it augments them by providing AI agents with a clear map of what actions are possible and how to execute them.
-
 Think of AWAS as a "user manual for AI agents" that describes:
 - What actions your site supports (searching, booking, purchasing, etc.)
 - What parameters each action requires
 - Where to find interactive elements on your pages
 - How to handle authentication and permissions
-
 ## AWAS Dual-layer Architecture
-```
+```mermaid
 flowchart TD
     subgraph Human_Browsers [Human Browsers]
         A1[Visual UI (HTML, CSS, JS)]
@@ -34,17 +27,11 @@ flowchart TD
     A2 -- Requests --> C1
     B3 -- Structured Actions/API Call --> C1
     B2 -- Parses DOM --> A1
-
-` ```
-
+```
 ## File Formats
-
 AWAS uses two primary components:
-
 ### 1. AI Manifest (JSON)
-
 The manifest is a JSON file served at `/.well-known/ai-actions.json` that declares all available actions on your site.
-
 **Basic Structure:**
 ```json
 {
@@ -54,23 +41,16 @@ The manifest is a JSON file served at `/.well-known/ai-actions.json` that declar
   "actions": []
 }
 ```
-
 ### 2. HTML Attributes
-
 AWAS extends HTML with custom data attributes that help AI agents locate and interact with page elements.
-
 **Core Attributes:**
 - `data-awas-action`: Identifies an actionable element
 - `data-awas-param`: Marks input fields with parameter names
 - `data-awas-context`: Provides contextual information
 - `data-awas-result`: Indicates where results will appear
-
 ## JSON Manifest Structure
-
 The manifest follows a hierarchical structure that maps to your site's functionality.
-
 ### Top-Level Properties
-
 ```json
 {
   "version": "1.0",
@@ -93,9 +73,7 @@ The manifest follows a hierarchical structure that maps to your site's functiona
   "actions": []
 }
 ```
-
 **Field Descriptions:**
-
 - **version** (required): AWAS specification version (currently "1.0")
 - **name** (required): Human-readable site name
 - **description** (required): Brief description of site purpose
@@ -104,9 +82,7 @@ The manifest follows a hierarchical structure that maps to your site's functiona
 - **authentication** (optional): Authentication requirements
 - **rateLimit** (optional): Rate limiting parameters
 - **actions** (required): Array of action definitions
-
 ### Action Object Structure
-
 ```json
 {
   "id": "search-products",
@@ -141,9 +117,7 @@ The manifest follows a hierarchical structure that maps to your site's functiona
   }
 }
 ```
-
 **Action Fields:**
-
 - **id** (required): Unique identifier for the action
 - **name** (required): Human-readable action name
 - **description** (required): What the action does
@@ -153,9 +127,7 @@ The manifest follows a hierarchical structure that maps to your site's functiona
 - **result** (optional): How to interpret results
 - **rateLimit** (optional): Action-specific rate limiting
 - **authentication** (optional): Action-specific auth requirements
-
 ### Parameter Object Structure
-
 ```json
 {
   "name": "email",
@@ -173,9 +145,7 @@ The manifest follows a hierarchical structure that maps to your site's functiona
   "example": "user@example.com"
 }
 ```
-
 **Parameter Fields:**
-
 - **name** (required): Parameter identifier
 - **type** (required): Data type (string, number, boolean, object, array)
 - **format** (optional): Specific format (email, url, date, etc.)
@@ -186,9 +156,7 @@ The manifest follows a hierarchical structure that maps to your site's functiona
 - **default** (optional): Default value if not provided
 - **example** (optional): Example value for documentation
 - **enum** (optional): List of allowed values
-
 ### Result Object Structure
-
 ```json
 {
   "type": "list",
@@ -207,28 +175,21 @@ The manifest follows a hierarchical structure that maps to your site's functiona
   }
 }
 ```
-
 **Result Fields:**
-
 - **type** (required): Result type (single, list, table, form)
 - **selector** (required): CSS selector for result container
 - **itemSelector** (optional): Selector for individual items (for list/table types)
 - **properties** (optional): Map of property names to selectors
 - **pagination** (optional): Pagination information
-
 ## Data Types
-
 AWAS supports standard JSON Schema data types:
-
 - **string**: Text values
 - **number**: Numeric values (integer or float)
 - **boolean**: true/false values
 - **object**: Nested objects
 - **array**: Lists of values
 - **null**: Null/empty value
-
 ### String Formats
-
 Common string formats include:
 - `email`: Email addresses
 - `uri`: URIs/URLs
@@ -237,9 +198,7 @@ Common string formats include:
 - `time`: ISO 8601 times
 - `uuid`: UUID identifiers
 - `phone`: Phone numbers
-
 ## Complete Example
-
 ```json
 {
   "version": "1.0",
@@ -292,11 +251,8 @@ Common string formats include:
   ]
 }
 ```
-
 ## HTML Implementation
-
 Corresponding HTML for the search example:
-
 ```html
 <form action="/search" method="GET">
   <input 
@@ -329,11 +285,8 @@ Corresponding HTML for the search example:
   </div>
 </div>
 ```
-
 ## Validation
-
 AWAS manifests should be validated against the JSON Schema. Key validation rules:
-
 1. **Required fields must be present** at each level
 2. **Action IDs must be unique** within a manifest
 3. **Selectors should be valid CSS** selectors
@@ -341,31 +294,23 @@ AWAS manifests should be validated against the JSON Schema. Key validation rules
 5. **Rate limits must use valid time units** (s, m, h, d)
 6. **Enum values must be arrays** with at least one item
 7. **Type values must be valid** JSON Schema types
-
 ## Content Negotiation
-
 The AI manifest should be served with:
 - **Content-Type**: `application/json`
 - **Character encoding**: UTF-8
 - **CORS headers**: Enable cross-origin requests for AI agents
-
 ```
 Content-Type: application/json; charset=utf-8
 Access-Control-Allow-Origin: *
 Cache-Control: public, max-age=3600
 ```
-
 ## Versioning
-
 The specification uses semantic versioning (MAJOR.MINOR.PATCH):
 - **MAJOR**: Breaking changes
 - **MINOR**: New features, backward compatible
 - **PATCH**: Bug fixes, backward compatible
-
 Clients should support multiple versions gracefully.
-
 ## Best Practices
-
 1. **Keep manifests under 100KB** for fast loading
 2. **Use clear, descriptive names** for actions and parameters
 3. **Include examples** in parameter definitions
@@ -374,11 +319,8 @@ Clients should support multiple versions gracefully.
 6. **Version your manifests** if you make breaking changes
 7. **Cache manifests appropriately** (1 hour recommended)
 8. **Use semantic action IDs** (kebab-case recommended)
-
 ## Extensions
-
 AWAS is designed to be extensible. Custom properties can be added using the `x-` prefix:
-
 ```json
 {
   "id": "custom-action",
@@ -387,11 +329,8 @@ AWAS is designed to be extensible. Custom properties can be added using the `x-`
   "x-analytics-category": "user-actions"
 }
 ```
-
 Extensions should not conflict with standard properties and should be ignored by clients that don't understand them.
-
 ## Related Standards
-
 - **JSON Schema**: Parameter validation
 - **OpenAPI**: API documentation patterns
 - **Schema.org**: Semantic markup conventions
