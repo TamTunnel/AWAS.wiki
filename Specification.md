@@ -18,25 +18,23 @@ Think of AWAS as a "user manual for AI agents" that describes:
 
 ## AWAS Dual-layer Architecture
 ```
-mermaid
 flowchart TD
-    subgraph Human Browsers
-        A1[Visual UI<br/>(HTML, CSS, JS)]
-        A2[Forms, Buttons, Menus]
-        A3[User Interaction]
-        A1 --> A2 --> A3
+    subgraph Human_Browsers [Human Browsers]
+        A1[Visual UI (HTML, CSS, JS)]
+        A2[User clicks/forms]
+        A1 --> A2
     end
-    subgraph AI Agents
-        B1[AI Manifest<br/>/.well-known/ai-actions.json]
-        B2[Data Attributes<br/>data-ai-action, etc.]
-        B3[AI Agent<br/>(Comet, Atlas, etc.)]
+    subgraph AI_Agents [AI Agents]
+        B1[AI Manifest (.well-known/ai-actions.json)]
+        B2[Data Attributes (data-ai-action)]
+        B3[AI Agent (Comet, Atlas)]
         B1 --> B2 --> B3
     end
     C1[Web Server/API Backend]
-    A3 -- Submit/Requests --> C1
+    A2 -- Requests --> C1
     B3 -- Structured Actions/API Call --> C1
-    B2 -- Reads DOM Attributes --> A1
-    note right of C1: Both Human and AI layers\nshare the same backend safely\n(but AI agents use AWAS shortcuts)\nwith rate limiting & auth
+    B2 -- Parses DOM --> A1
+
 ` ```
 
 ## File Formats
