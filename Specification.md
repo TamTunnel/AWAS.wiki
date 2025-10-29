@@ -10,24 +10,7 @@ Think of AWAS as a "user manual for AI agents" that describes:
 - Where to find interactive elements on your pages
 - How to handle authentication and permissions
 ## AWAS Dual-layer Architecture
-```mermaid
-flowchart TD
-    subgraph Human_Browsers [Human Browsers]
-        A1[Visual UI (HTML, CSS, JS)]
-        A2[User clicks/forms]
-        A1 --> A2
-    end
-    subgraph AI_Agents [AI Agents]
-        B1[AI Manifest (.well-known/ai-actions.json)]
-        B2[Data Attributes (data-ai-action)]
-        B3[AI Agent (Comet, Atlas)]
-        B1 --> B2 --> B3
-    end
-    C1[Web Server/API Backend]
-    A2 -- Requests --> C1
-    B3 -- Structured Actions/API Call --> C1
-    B2 -- Parses DOM --> A1
-```
+<img width="788" height="790" alt="image" src="https://github.com/user-attachments/assets/068faa78-cc64-429b-969e-dc614d5420ef" />
 ## File Formats
 AWAS uses two primary components:
 ### 1. AI Manifest (JSON)
