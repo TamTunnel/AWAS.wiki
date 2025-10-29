@@ -11,6 +11,8 @@ Think of AWAS as a "user manual for AI agents" that describes:
 - How to handle authentication and permissions
 ## AWAS Dual-layer Architecture
 <img width="788" height="790" alt="image" src="https://github.com/user-attachments/assets/068faa78-cc64-429b-969e-dc614d5420ef" />
+
+
 ## File Formats
 AWAS uses two primary components:
 ### 1. AI Manifest (JSON)
