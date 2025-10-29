@@ -17,7 +17,8 @@ Think of AWAS as a "user manual for AI agents" that describes:
 - How to handle authentication and permissions
 
 ## AWAS Dual-layer Architecture
-```mermaid
+```
+mermaid
 flowchart TD
     subgraph Human Browsers
         A1[Visual UI<br/>(HTML, CSS, JS)]
