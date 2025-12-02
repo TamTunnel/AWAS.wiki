@@ -6,6 +6,35 @@ AWAS (AI-readable Web Actions) is an open-source standard designed to enable AI 
 
 The standard allows website developers to explicitly declare how AI agents should navigate, interact with, and extract information from their web applications—ensuring more predictable, secure, and efficient AI-web interactions.
 
+## 🎉 What's New in v1.1
+
+AWAS v1.1 brings significant enhancements for predictable discovery, typed interactions, and safety contracts:
+
+### Enhanced Discovery
+- **HTTP Caching & ETags**: Efficient manifest caching with ETag validators and 304 Not Modified responses
+- **Version Negotiation**: HEAD request probing, AWAS-Version headers, and forward compatibility
+- **Predictable Updates**: `lastUpdated` timestamp and `specVersion` fields for reliable version management
+
+### OpenAPI Interoperability
+- **Seamless Integration**: Link AWAS actions to existing OpenAPI/Swagger specifications
+- **Reduced Duplication**: Reference OpenAPI operations via `documentUrl`, `operationId`, or `$ref`
+- **Developer Friendly**: Leverage familiar OpenAPI tooling while maintaining AWAS as the source of truth
+- See [OpenAPI Interoperability](#openapi-interoperability) for details
+
+### Improved Safety & Typing
+- **Side Effect Levels**: Explicit `safe`, `idempotent`, and `destructive` classifications
+- **Idempotency Support**: `idempotencyKeySupported` and `idempotencyKeyHeader` fields
+- **Preconditions**: Clear prerequisites for action execution
+- **Dry Run & Preview**: `dryRunSupported` and `previewUrl` for confirm-before-write workflows
+- **Conformance Levels**: L1 (read-only), L2 (write with preview), L3 (full transactional)
+
+### Better Type Safety
+- **JSON Schema**: Full `inputSchema` and `outputSchema` support with examples
+- **Action Intents**: Explicit `read`, `write`, `delete`, `execute` classifications
+- **Auth Scopes**: Granular `authScopes` for permission control
+- **Rate Limit Hints**: Per-action rate limiting guidance
+
+
 ## Core Concepts
 
 ### 1. **AI Manifest**
